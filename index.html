@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mojibola Obadimeji | Gameplay & UI Programmer</title>
+<meta name="description" content="Mojibola Obadimeji, gameplay and UI programmer specializing in Unreal Engine and C++.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c232d;
+    --line: #2a323d;
+    --text: #e6e9ee;
+    --muted: #9aa4b2;
+    --accent: #f5a524;
+    --accent-soft: rgba(245, 165, 36, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14, 17, 22, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+  nav ul a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: "Space Grotesk", sans-serif; font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.08; font-weight: 700; margin-bottom: 22px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 640px; margin-bottom: 32px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600;
+    font-size: 15px; text-decoration: none; border: 1px solid var(--line);
+  }
+  .btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost:hover { border-color: var(--muted); }
+
+  .stats { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .stat b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 28px; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  .section-title {
+    font-family: "Space Grotesk", sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 8px;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 36px; }
+
+  /* Project cards */
+  .project {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 32px; margin-bottom: 24px;
+  }
+  .project.featured { border-left: 4px solid var(--accent); }
+  .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+  .project h3 { font-family: "Space Grotesk", sans-serif; font-size: 24px; }
+  .badge {
+    font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 4px 10px;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+  }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .project ul { list-style: none; margin-bottom: 20px; }
+  .project li { position: relative; padding-left: 20px; margin-bottom: 9px; }
+  .project li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 4px 10px;
+    border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .project a.link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .project a.link:hover { text-decoration: underline; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .grid .project { margin-bottom: 0; padding: 26px; }
+  .grid .project h3 { font-size: 20px; }
+
+  .note { color: var(--muted); font-size: 14px; margin-top: 24px; font-style: italic; }
+
+  /* Media */
+  .media {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px;
+    overflow: hidden; border: 1px solid var(--line); background: #000; margin-bottom: 8px;
+  }
+  .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .caption { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
+  .shots img {
+    width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px;
+    border: 1px solid var(--line); display: block;
+  }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .skill-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .skill-box h4 {
+    font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .skill-box p { color: var(--muted); font-size: 15px; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 80px 0; }
+  .contact p { color: var(--muted); margin: 0 auto 28px; max-width: 520px; }
+  .contact .btns { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+  @media (max-width: 600px) {
+    nav ul { gap: 16px; }
+    .hero { padding: 64px 0 48px; }
+    .project { padding: 24px; }
+    .stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">MO<span>.</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Gameplay &amp; UI Programmer · Unreal Engine · C++</div>
+    <h1>Hi, I'm Mojibola.<br>I build the systems players <em>touch</em>.</h1>
+    <p>I'm a gameplay and UI programmer with about 5 years of experience building features in Unreal Engine for AAA studios, from multiplayer matchmaking flows and HUDs to VR inventory and enemy AI.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn ghost" href="mailto:jibola1997@yahoo.co.uk">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>~5 yrs</b><span>Professional experience</span></div>
+      <div class="stat"><b>5</b><span>AAA studio projects</span></div>
+      <div class="stat"><b>UE5 · C++</b><span>Primary stack</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="section-title">Selected work</h2>
+    <p class="section-sub">Delivered through Snowed In Studios, a co-development studio working with AAA clients.</p>
+
+    <article class="project featured">
+      <div class="project-head">
+        <h3>Fairgame$</h3>
+        <span class="badge">PS5 / PC · Cancelled</span>
+      </div>
+      <div class="meta">Haven Studios (Sony first-party) · Multiplayer heist game · Gameplay &amp; UI Programmer, acting team lead</div>
+      <div class="media">
+        <iframe src="https://www.youtube-nocookie.com/embed/l1Jp4K02L1I" title="Fairgame$ reveal trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="caption">Official reveal trailer (PlayStation Showcase 2023)</p>
+      <ul>
+        <li>Built a server-authoritative rematch and matchmaking flow, covering replicated per-player ready state, state machine logic and the UI on top of it.</li>
+        <li>Designed MVVM-based HUD and menu architecture for respawn, spectator and post-match screens, and converted existing screens to MVVM.</li>
+        <li>Built the spectator options menu, cinematic skip system, player reporting and key-binding conflict detection.</li>
+        <li>Built game mode playlist tiles with availability states, plus the tutorial launch flow for solo and group players.</li>
+        <li>Wrote a replication patterns guide for junior developers, and led internal code reviews and client communication as acting team lead.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Unreal Engine 5</span><span class="tag">C++</span><span class="tag">Blueprints</span>
+        <span class="tag">MVVM</span><span class="tag">CommonUI</span><span class="tag">Replication</span><span class="tag">State machines</span>
+      </div>
+    </article>
+
+    <article class="project featured">
+      <div class="project-head">
+        <h3>Into the Radius 2</h3>
+        <span class="badge">VR · Shipped</span>
+      </div>
+      <div class="meta">CM Games · VR survival shooter · Gameplay Programmer</div>
+      <div class="shots">
+        <img src="images/itr2-1.jpg" alt="Into the Radius 2 gameplay" loading="lazy" onerror="this.remove()">
+        <img src="images/itr2-2.jpg" alt="Into the Radius 2 gameplay" loading="lazy" onerror="this.remove()">
+        <img src="images/itr2-3.jpg" alt="Into the Radius 2 gameplay" loading="lazy" onerror="this.remove()">
+      </div>
+      <p class="caption">Screenshots courtesy of CM Games · <a class="link" href="https://store.steampowered.com/app/2307350/Into_the_Radius_2/" target="_blank" rel="noopener">View on Steam →</a></p>
+      <ul>
+        <li>Built VR inventory management and tools, designed around physical, hands-on interaction.</li>
+        <li>Built weapon systems, including flashlights.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Unreal Engine 5</span><span class="tag">C++</span><span class="tag">VR</span><span class="tag">Gameplay systems</span>
+      </div>
+    </article>
+
+    <article class="project featured">
+      <div class="project-head">
+        <h3>Exterminauts</h3>
+        <span class="badge">PS5 / Xbox / PC · 2027</span>
+      </div>
+      <div class="meta">Behaviour Interactive · Co-op third-person shooter · Gameplay Programmer</div>
+      <div class="media">
+        <iframe src="https://www.youtube-nocookie.com/embed/mZpuTvlOxUw" title="Exterminauts announcement trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="caption">Official announcement trailer (gamescom 2026)</p>
+      <ul>
+        <li>Built full enemy behaviours using the Gameplay Ability System, AI logic and NavMesh navigation.</li>
+      </ul>
+      <div class="tags"><span class="tag">GAS</span><span class="tag">AI</span><span class="tag">NavMesh</span><span class="tag">C++</span></div>
+    </article>
+
+    <div class="grid">
+      <article class="project">
+        <div class="project-head"><h3>2K</h3></div>
+        <div class="meta">Unannounced single-player title</div>
+        <ul>
+          <li>Built the first-boot flow, menus and inventory UI.</li>
+        </ul>
+        <div class="tags"><span class="tag">UMG</span><span class="tag">UI architecture</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-head"><h3>Embark</h3></div>
+        <div class="meta">Unannounced title</div>
+        <ul>
+          <li>Built a directional placement system that spawns arrays of objects along the player's view direction.</li>
+        </ul>
+        <div class="tags"><span class="tag">Gameplay</span><span class="tag">C++</span></div>
+      </article>
+    </div>
+
+    <p class="note">Work on unreleased projects is described at a high level to respect non-disclosure agreements.</p>
+  </div>
+</section>
+
+<section id="personal">
+  <div class="wrap">
+    <h2 class="section-title">Personal project</h2>
+    <p class="section-sub">Code you can read.</p>
+    <article class="project featured">
+      <div class="project-head">
+        <h3>Flowbridge</h3>
+        <span class="badge">Open source</span>
+      </div>
+      <div class="meta">Unreal Engine editor plugin · C++</div>
+      <ul>
+        <li>Integrates Jira with the Unreal Editor so developers can work with their tasks without leaving the engine.</li>
+      </ul>
+      <p><a class="link" href="https://github.com/jibola1997/Flowbridge" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">What I work with day to day.</p>
+    <div class="skills">
+      <div class="skill-box">
+        <h4>Unreal Engine</h4>
+        <p>C++, Blueprints, UMG, CommonUI, MVVM, Gameplay Ability System, AI and NavMesh, editor plugins</p>
+      </div>
+      <div class="skill-box">
+        <h4>Gameplay systems</h4>
+        <p>Multiplayer replication, server-authoritative state, state machines, HUD and menu architecture, VR interaction</p>
+      </div>
+      <div class="skill-box">
+        <h4>Ways of working</h4>
+        <p>Debugging and profiling, code review, technical documentation, mentoring, Perforce, Git, Jira</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 class="section-title">Let's work together</h2>
+    <p>I'm open to contract and full-time opportunities in gameplay and UI programming.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:jibola1997@yahoo.co.uk">jibola1997@yahoo.co.uk</a>
+      <a class="btn ghost" href="https://github.com/jibola1997" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Mojibola Obadimeji · Ottawa, Canada</div>
+</footer>
+
+</body>
+</html>
